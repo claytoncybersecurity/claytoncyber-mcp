@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.claytoncybersecurity/claytoncyber-mcp",
+  "title": "Clayton Cybersecurity — Public Security & Compliance MCP",
+  "description": "Free zero-auth cybersecurity MCP: DMARC/DNSSEC, CISA KEV, compliance, MCP linter & Threat Wire.",
+  "websiteUrl": "https://claytoncyber.com/agents.md",
+  "repository": {
+    "url": "https://github.com/claytoncybersecurity/claytoncyber-mcp",
+    "source": "github"
+  },
+  "version": "3.0.0",
+  "icons": [
+    {
+      "src": "https://claytoncyber.com/brand/logo-seal.png",
+      "mimeType": "image/png",
+      "sizes": ["400x400"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://claytoncyber.com/mcp"
+    }
+  ]
+}
