@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 34/34 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 39/39 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -56,7 +56,7 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 34 Public Tools (v3.4.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 39 Public Tools (v3.5.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -85,6 +85,11 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 | `audit_k8s_manifest_security` | Stateless Kubernetes YAML/JSON workload security linter (max 32 KB). Detects privileged containers, hostNetwork/hostPID/hostIPC, root UID 0, docker.sock/hostPath mounts, dangerous Linux capabilities (SYS_ADMIN/ALL), writable root filesystems, and missing seccomp/resource limits. Free, zero auth, zero storage. |
 | `audit_csp_policy` | Deterministic Content-Security-Policy Level 3 parser & bypass detector (max 8 KB). Flags unsafe-inline, unsafe-eval, wildcard schemes, known public CDN JSONP bypass hosts, and missing object-src/base-uri/frame-ancestors directives, returning a hardened strict-CSP starter. Free, zero auth, zero storage. |
 | `audit_cors_config` | Deterministic CORS security auditor for pasted HTTP response headers or server CORS config snippets (max 16 KB). Flags wildcard+credentials, Origin: null trust, blind Origin reflection, missing Vary: Origin cache poisoning, and weak regex/endsWith origin checks. Free, zero auth, zero storage. |
+| `inspect_jwt_security` | Stateless offline JWT structural security inspector (max 16 KB). Detects alg=none, symmetric HS* confusion risks, dangerous jku/x5u/jwk/kid header injection, missing exp/iss/aud, excessive TTL, and sensitive claim key names without echoing secrets or verifying private keys. Free, zero auth, zero storage. |
+| `audit_oauth_oidc_config` | Stateless OAuth 2.0 / OIDC discovery metadata or client config linter (max 32 KB). Detects legacy implicit flow, ROPC password grant, missing PKCE S256, wildcard or cleartext HTTP redirect URIs, alg=none signing, and weak client auth. Free, zero auth, zero storage. |
+| `audit_ssh_config_hardening` | Stateless OpenSSH sshd_config CIS benchmark security grader (max 32 KB). Detects PermitRootLogin, PasswordAuthentication, PermitEmptyPasswords, SSH Protocol 1, weak ciphers/MACs/KexAlgorithms, X11/agent/TCP forwarding, high MaxAuthTries, and missing AllowUsers/AllowGroups. Free, zero auth, zero storage. |
+| `audit_nginx_caddy_tls_config` | Stateless Nginx, Apache, and Caddy TLS/proxy security linter (max 32 KB). Detects deprecated SSLv3/TLS 1.0/1.1, weak ciphers, missing HSTS, autoindex directory listing, Nginx off-by-slash alias traversal, add_header inheritance traps, and disabled upstream TLS verification. Free, zero auth, zero storage. |
+| `check_password_policy_nist` | Deterministic NIST SP 800-63B-4 password, passphrase, and phishing-resistant MFA compliance grader. Flags short lengths, max-length truncation (<64), prohibited 90-day periodic rotation, mandatory complexity rules, security questions, missing breach checks, and SMS-only MFA. Free, zero auth, zero storage. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
