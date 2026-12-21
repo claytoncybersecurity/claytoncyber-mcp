@@ -56,7 +56,7 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 18 Public Tools (v3.1.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 18 Public Tools (v3.1.1 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
