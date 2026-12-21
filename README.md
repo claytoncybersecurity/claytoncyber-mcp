@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 32/32 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 34/34 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -56,7 +56,7 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 32 Public Tools (v3.3.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 34 Public Tools (v3.4.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -96,28 +96,32 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 | `get_engagement_protocol` | Return the exact 4-step workflow for external AI agents to hire Clayton Cybersecurity (including for a third-party client they manage), CFAA Proof-of-Authorization rules, and supported payment rails. Call before submit_agent_engagement. |
 | `submit_agent_engagement` | Submit a scoped cybersecurity, managed IT, Enterprise OS, cloud, or AI work request on behalf of your organization or a client you manage (rate limit 5/hour per IP). Returns a tracked task_id, one-time status_token, and a cryptographic DNS TXT challenge (_claytoncyber-auth.<target_domain>) required for CFAA Proof-of-Authorization. |
 | `verify_target_authorization` | Trigger live passive DNS-over-HTTPS verification of _claytoncyber-auth.<target_domain> against the cryptographic challenge issued by submit_agent_engagement. Idempotent; requires task_id and status_token. |
+| `check_onsite_it_coverage` | Check physical onsite IT technician dispatch availability, arrival SLA (same-day/next-day across Miami-Dade, Broward & Palm Beach; extended FL; scheduled nationwide U.S. smart hands), matching hardware capabilities (printers, workstations, multi-GPU AI rigs, VoIP phones, network cabinets, cabling, Wi-Fi, Starlink/5G, servers/NAS, colo smart hands, A/V, IP cameras, UPS/PDUs), and live USD reference rates. Read claytoncyber://onsite/capabilities or pass include_task_catalog=true for the full 68-task hardware list. Free, zero auth, zero PII. |
+| `request_onsite_it_dispatch` | Book a physical onsite IT engineer for printer setup, workstation installation, VoIP desk phone setup, Wi-Fi AP mounting, structured cabling, server/rack smart hands, or office launch (rate limit 5/hour per IP). Routes street address and onsite contact straight to encrypted CRM (zero PII in public DB), returns tracked task_id + status_token, and never auto-charges online without confirmation. |
 | `get_engagement_status` | Check the current status, CFAA authorization verification state, and next steps for an existing engagement using task_id and status_token. Read-only. |
 
 ---
 
-## 8 MCP Resources + Dynamic Page Template
+## 9 MCP Resources + Dynamic Page Template
 - `claytoncyber://services/catalog` (`application/json`) — Structured capabilities, response SLAs, CFAA authorization rules, and public emergency dispatch ($1,950).
 - `claytoncyber://pricing/catalog` (`application/json`) — Complete 227-SKU USD rate card (one-time and monthly) across Managed IT, Pentesting, Cybersecurity, Enterprise OS, Cloud, AI, and Voice exposed directly to AI agents via MCP.
 - `claytoncyber://engagement/protocol` (`application/json`) — 4-step protocol for AI agents hiring Clayton Cybersecurity on behalf of a client organization, including DNS TXT proof and payment rails.
 - `claytoncyber://threat-wire/latest` (`application/json`) — Curated cybersecurity, ransomware, and CISA advisory feed updated continuously from primary security sources.
 - `claytoncyber://compliance/matrix` (`application/json`) — Primary-source reference covering Florida FIPA, SEC Reg S-P, FINRA 4511, HIPAA, CMMC 2.0, FTC Safeguards, NYDFS 500, PCI DSS 4.0.1, SOC 2, and CISA BOD 26-04.
 - `claytoncyber://privacy/brokers-directory` (`application/json`) — 63 verified and open-source data brokers and people-search sites with privacy emails, opt-out URLs, statutory deadlines, and supervisory authority contacts.
+- `claytoncyber://onsite/capabilities` (`application/json`) — Comprehensive 14-category, 68-task catalog of physical hardware & onsite IT work Clayton Cybersecurity executes (printers, workstations, multi-GPU AI rigs, VoIP phones, network cabinets, fiber/Cat6A cabling, Starlink/5G failover, servers/NAS, Equinix MI1 smart hands, A/V conference rooms, IP cameras/access control, UPS/PDUs, office moves, and emergency forensics).
 - `claytoncyber://guides/agents` (`text/markdown`) — Copy-paste MCP, A2A v1.0, Markdown negotiation, Knowledge Graph, and search integration guide for AI agents.
 - `claytoncyber://guides/llms` (`text/markdown`) — Concise canonical company facts, practices, industries, trust posture, and direct URLs.
 - `claytoncyber://page/{path}` (`text/markdown`) — Read any public page (for example, claytoncyber://page/trust/ or claytoncyber://page/services/penetration-testing/) as clean Markdown. Private /shop/* and /portal/* paths are denied.
 
-## 6 Reusable MCP Prompts
+## 7 Reusable MCP Prompts
 - `audit-domain-posture` — Run a complete passive BEC, DMARC, DNSSEC, CAA, and SPF depth audit for a business domain with copy-paste DNS remediation.
 - `triage-cve-kev` — Check whether a CVE or vendor product appears in CISA KEV ransomware tracking and build a 72-hour remediation plan.
 - `audit-my-mcp-server` — Inspect an MCP server card, server.json, or tools/list payload for tool poisoning, secret leaks, transport risks, and registry readiness.
 - `breach-clock-checklist` — Generate an immediate statutory breach-notification clock and containment checklist for an industry and U.S. state (non-legal engineering checklist).
 - `hire-clayton-for-client` — Walk an external managing AI agent step-by-step through scoping, CFAA DNS TXT proof, and submitting a delegated engagement with Clayton Cybersecurity.
 - `remove-me-from-data-brokers` — Generate a zero-PII statutory data-broker and marketing-list opt-out kit for your jurisdiction, classify broker replies, and optionally enroll in Clayton Cybersecurity Managed Executive Privacy.
+- `dispatch-onsite-it-tech` — Check onsite IT technician & smart-hands coverage and live USD rates for a U.S. ZIP code, then dispatch an engineer for printer setup, workstation installation, VoIP phones, Wi-Fi APs, cabling, or server-room hands.
 <!-- AUTO-SYNC:CATALOG:END -->
 ---
 
