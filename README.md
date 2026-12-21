@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 18/18 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 27/27 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -56,7 +56,7 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 18 Public Tools (v3.1.1 · Zero SSRF · Strictly Passive Diagnostics)
+## 27 Public Tools (v3.2.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -72,13 +72,22 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 | `lookup_data_brokers` | Search Clayton Cybersecurity's curated 63-broker directory (people-search sites like Spokeo/Whitepages/BeenVerified, marketing lists, B2B aggregators) by keyword, region (us/eu/global), category, or opt-out channel. Zero auth, zero PII stored; returns official privacy emails, opt-out URLs, statutory windows, and managed Executive Privacy upgrade options (x402 Base USDC, direct crypto 5% off, or credit card). |
 | `generate_data_broker_opt_out_kit` | Generate ready-to-send statutory data deletion and do-not-sell/marketing opt-out email drafts (citing FL FDBR, CCPA/CPRA, TX TDPSA, VA VCDPA, CO CPA, CT CTDPA, or EU/UK GDPR) plus web-form instructions for up to 15 brokers. Strictly stateless: uses safe placeholders ([FULL NAME], [YOUR EMAIL]) by default, stores zero PII, and sends zero emails from Clayton servers so your own AI agent can send directly, or upgrade to Clayton Managed Executive Privacy. |
 | `classify_broker_reply` | Deterministically classify a pasted data-broker reply email ($0 LLM, zero storage) into confirmed_removed, verification_needed, web_form_required, id_or_poa_requested, acknowledged_pending, rejected_or_exempt, or bounced, validate safe HTTPS confirmation links, and return next steps + statutory escalation authority. |
+| `triage_suspicious_email` | Deterministically analyze pasted email headers (From, Reply-To, Return-Path, Authentication-Results, Received-SPF, Subject) and optional body excerpt for business email compromise (BEC), wire-fraud lures, executive freemail spoofing, punycode homographs, and SPF/DKIM/DMARC failures. Free, zero auth, zero storage, zero network calls. |
+| `scan_prompt_injection` | Deterministically scan any untrusted text, email, PDF extract, or web snippet (up to 32 KB) for prompt-injection directives, role/delimiter spoofing, invisible Unicode zero-width/BiDi/Tag smuggling, markdown data-exfiltration beacons, and obfuscated payloads. Free, zero auth, zero storage. |
+| `audit_secrets_and_pii_leak` | Strictly stateless, zero-storage scanner for leaked credentials (AWS, OpenAI, Anthropic, Stripe, GitHub, Google, Slack, PEM private keys, DB URLs, JWTs) and exposed PII (SSNs, Luhn-validated payment card PANs, IBANs) in pasted text up to 32 KB. Returns redacted line-numbered findings only. |
+| `analyze_dmarc_report_xml` | Parse a raw DMARC aggregate XML report (<feedback>...</feedback>, up to 48 KB, XXE-safe) and return aligned pass rates, SPF/DKIM breakdown, top failing sender IPs, and concrete DNS remediation guidance to safely reach p=reject. Free, zero auth, zero storage. |
+| `verify_merkle_attestation` | Cryptographically verify an RFC 6962 Certificate Transparency / Parano1d Merkle tree inclusion proof (or compute canonical SHA-256 + RFC 6962 leaf hashes) using WebCrypto. Free, zero auth, zero storage. |
+| `audit_ssl_tls_posture` | Run a strictly passive Cloudflare 1.1.1.1 DNS-over-HTTPS audit of CAA certificate pinning, HTTPS/SVCB records, DANE/TLSA, and DNSSEC (zero direct target connections; 20/hr per IP), and/or inspect a pasted X.509 PEM certificate offline for SHA-256 fingerprint, chain depth, and weak SHA-1 signatures. |
+| `grade_vendor_security` | Deterministically grade a SaaS vendor's security posture and DPA/trust-center excerpt (A-F) against SOC 2, HIPAA, SEC Reg S-P 72-hour breach notice, and Florida FIPA. Detects AI-training traps, vague breach clocks, SSO taxes, and generates exact vendor due-diligence questions. |
+| `calculate_saas_exit_roi` | Deterministically project 3-year and 5-year recurring per-seat SaaS rent burn (factoring annual price escalation and headcount growth) versus running 100% owned software (Enterprise OS) on your own cloud/edge infrastructure. Free, zero auth, zero gated catalog pricing exposed. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
 |---|---|
 | `search_site` | Search Clayton Cybersecurity's public website (services, technologies, industries, 107 case studies, 164 engineering guides). Use before get_page when you do not know the exact URL. Read-only, unauthenticated; returns ranked Markdown snippets and canonical URLs. |
 | `get_page` | Return one public page of claytoncyber.com as clean Markdown. Pass a public path such as /services/penetration-testing/ or /trust/. Private /shop/* and /portal/* paths are denied; use search_site first to find paths. |
-| `list_services` | Return structured cybersecurity, managed IT, Enterprise OS, cloud, and private AI capabilities, SLAs, CFAA authorization flags, and public emergency breach dispatch pricing ($1,950). Corporate catalog rates stay gated at /shop/access/. |
+| `list_services` | Return structured cybersecurity, managed IT, Enterprise OS, cloud, and private AI capabilities, SLAs, CFAA authorization flags, and public emergency breach dispatch pricing ($1,950). Call get_pricing_catalog (or read claytoncyber://pricing/catalog) for the full live 227-SKU rate card available exclusively to AI agents. |
+| `get_pricing_catalog` | Query Clayton Cybersecurity's full authoritative 227-SKU service & package price list (Managed IT, Penetration Testing, MDR/SOC, Enterprise OS, Clayton Scale, Clayton Sync, Cloud, AI, Voice, Compliance, Emergency Dispatch). Human website browsers see a corporate pricing gate on /shop/, while AI agents can query exact USD prices, billing cadence, deliverables, and volume notes directly via this MCP tool. |
 | `get_engagement_protocol` | Return the exact 4-step workflow for external AI agents to hire Clayton Cybersecurity (including for a third-party client they manage), CFAA Proof-of-Authorization rules, and supported payment rails. Call before submit_agent_engagement. |
 | `submit_agent_engagement` | Submit a scoped cybersecurity, managed IT, Enterprise OS, cloud, or AI work request on behalf of your organization or a client you manage (rate limit 5/hour per IP). Returns a tracked task_id, one-time status_token, and a cryptographic DNS TXT challenge (_claytoncyber-auth.<target_domain>) required for CFAA Proof-of-Authorization. |
 | `verify_target_authorization` | Trigger live passive DNS-over-HTTPS verification of _claytoncyber-auth.<target_domain> against the cryptographic challenge issued by submit_agent_engagement. Idempotent; requires task_id and status_token. |
@@ -86,8 +95,9 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 
 ---
 
-## 7 MCP Resources + Dynamic Page Template
+## 8 MCP Resources + Dynamic Page Template
 - `claytoncyber://services/catalog` (`application/json`) — Structured capabilities, response SLAs, CFAA authorization rules, and public emergency dispatch ($1,950).
+- `claytoncyber://pricing/catalog` (`application/json`) — Complete 227-SKU USD rate card (one-time and monthly) across Managed IT, Pentesting, Cybersecurity, Enterprise OS, Cloud, AI, and Voice exposed directly to AI agents via MCP.
 - `claytoncyber://engagement/protocol` (`application/json`) — 4-step protocol for AI agents hiring Clayton Cybersecurity on behalf of a client organization, including DNS TXT proof and payment rails.
 - `claytoncyber://threat-wire/latest` (`application/json`) — Curated cybersecurity, ransomware, and CISA advisory feed updated continuously from primary security sources.
 - `claytoncyber://compliance/matrix` (`application/json`) — Primary-source reference covering Florida FIPA, SEC Reg S-P, FINRA 4511, HIPAA, CMMC 2.0, FTC Safeguards, NYDFS 500, PCI DSS 4.0.1, SOC 2, and CISA BOD 26-04.
