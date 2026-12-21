@@ -13,7 +13,9 @@
     {
       "src": "https://claytoncyber.com/brand/logo-seal.png",
       "mimeType": "image/png",
-      "sizes": ["400x400"]
+      "sizes": [
+        "400x400"
+      ]
     }
   ],
   "remotes": [

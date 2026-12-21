@@ -55,49 +55,50 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 
 ---
 
-## 15 Public Tools (Zero SSRF · Strictly Passive Diagnostics)
+<!-- AUTO-SYNC:CATALOG:START -->
+## 15 Public Tools (v3.0.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
-| Tool | Purpose | Network Behavior |
-|---|---|---|
-| `check_email_security` | Passive SPF, DMARC, MX, MTA-STS, and BIMI BEC spoofing scorecard (`A`–`F`) | Strictly passive Cloudflare `1.1.1.1` DoH (no SMTP packets) |
-| `audit_domain_dns_security` | Passive DNSSEC (`DS`/`AD`), `CAA`, `TLS-RPT`, `HTTPS`/`SVCB`, recursive SPF lookup depth (RFC 7208 10-lookup limit), NS redundancy & common DKIM selectors | Strictly passive Cloudflare `1.1.1.1` DoH |
-| `lookup_cisa_kev` | Search live cached official CISA Known Exploited Vulnerabilities catalog by CVE ID, vendor, product, ransomware campaign use, or recent days added (with CISA BOD 26-04 context) | Cached official CISA KEV feed |
-| `audit_mcp_config_security` | Static linter for `server.json`, `server-card.json`, `tools/list`, or `mcpServers` configs: detects invisible Unicode tool poisoning, prompt-injection directives, hardcoded secrets, plaintext HTTP, deprecated SSE, and missing annotations | 100% offline static compute |
-| `lookup_compliance_requirements` | Curated 2026 primary-source reference for Florida FIPA, SEC Reg S-P, FINRA 4511, HIPAA, CMMC 2.0, FTC Safeguards, NYDFS 500, PCI DSS v4.0.1, SOC 2, and CISA BOD 26-04 breach clocks & technical controls | 100% offline static reference |
-| `get_threat_wire` | Curated live Threat Wire advisories from CISA, Krebs, BleepingComputer, SANS ISC, and The Record | Read-only cached feed |
-| `analyze_http_security_headers` | Deterministically grades pasted HTTP response headers (HSTS, CSP, `X-Content-Type-Options`, `frame-ancestors`, `Referrer-Policy`, `Permissions-Policy`, COOP, cookies) and outputs hardened replacement headers | 100% offline static compute |
-| `assess_security_readiness` | Deterministic 0–100 ransomware, BEC, backup, and owned-software readiness scorer | 100% offline static compute |
+| Tool | Purpose |
+|---|---|
+| `check_email_security` | Run a strictly passive Cloudflare 1.1.1.1 DNS-over-HTTPS email security and BEC spoofing check on any public domain (no SMTP packets or emails sent; rate limit 20/hour per IP). Pair with audit_domain_dns_security for DNSSEC, CAA, TLS-RPT, and recursive SPF depth. |
+| `audit_domain_dns_security` | Run a strictly passive Cloudflare 1.1.1.1 DNS-over-HTTPS infrastructure security audit checking DNSSEC (DS/AD), CAA certificate pinning, SMTP TLS-RPT (RFC 8460), HTTPS/SVCB, recursive SPF lookup count (RFC 7208 10-lookup limit), NS redundancy, and common DKIM selectors. Rate limit 20/hour per IP; zero target packets sent. |
+| `lookup_cisa_kev` | Search the live cached official CISA Known Exploited Vulnerabilities (KEV) catalog by CVE ID, vendor, product, keyword, ransomware-use flag, or recent days added. Returns exact due dates, required actions, ransomware campaign status, and CISA BOD 26-04 / 72-hour patch benchmarks. |
+| `audit_mcp_config_security` | Run a 100% static, zero-network security and registry-readiness audit on pasted MCP JSON (server.json, server-card.json, tools/list output, or mcpServers client config; max 32 KB). Detects invisible Unicode tool poisoning, prompt-injection directives, hardcoded secrets, plaintext HTTP endpoints, deprecated SSE transport, and missing MCP annotations. |
+| `lookup_compliance_requirements` | Return primary-source 2026 statutory breach notification clocks, deadlines, and core technical controls across Florida FIPA, SEC Reg S-P, FINRA 4511, HIPAA, CMMC 2.0, FTC Safeguards, NYDFS 500, PCI DSS v4.0.1, SOC 2, and CISA BOD 26-04. Pure static reference (not legal advice). |
+| `get_threat_wire` | Return curated executive cybersecurity, ransomware, and infrastructure advisories from Clayton Cybersecurity's continuously updated Threat Wire feed (CISA, Krebs, BleepingComputer, SANS ISC, The Record). Read-only KV lookup. |
+| `analyze_http_security_headers` | Deterministically grade pasted HTTP response headers (HSTS, CSP, X-Content-Type-Options, clickjacking protection, Referrer-Policy, Permissions-Policy, COOP, Set-Cookie flags, banner leakage) without making any outbound network call. Returns an A-F grade and hardened replacement headers. |
+| `assess_security_readiness` | Calculate a deterministic 0-100 cybersecurity, ransomware resilience, and owned-software readiness scorecard from basic operational posture answers. Returns a posture band, prioritized control gaps, and recommended claytoncyber.com playbooks without exposing gated pricing. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
 |---|---|
-| `search_site` | Search Clayton Cybersecurity's services, 107 case studies, 106 technology domains, and 164 engineering guides |
-| `get_page` | Read any public `claytoncyber.com` page as clean Markdown |
-| `list_services` | Return structured cybersecurity, managed IT, Enterprise OS, cloud, and private AI practices & SLAs |
-| `get_engagement_protocol` | Return the 4-step delegated agent hiring protocol, CFAA DNS TXT proof rules, and payment rails |
-| `submit_agent_engagement` | Submit a scoped engagement request on behalf of your org or a client you manage; returns `task_id`, `status_token`, and `_claytoncyber-auth.<domain>` DNS TXT challenge |
-| `verify_target_authorization` | Trigger passive DoH verification of `_claytoncyber-auth.<domain>` for CFAA Proof-of-Authorization |
-| `get_engagement_status` | Check delegated engagement and authorization status |
+| `search_site` | Search Clayton Cybersecurity's public website (services, technologies, industries, 107 case studies, 164 engineering guides). Use before get_page when you do not know the exact URL. Read-only, unauthenticated; returns ranked Markdown snippets and canonical URLs. |
+| `get_page` | Return one public page of claytoncyber.com as clean Markdown. Pass a public path such as /services/penetration-testing/ or /trust/. Private /shop/* and /portal/* paths are denied; use search_site first to find paths. |
+| `list_services` | Return structured cybersecurity, managed IT, Enterprise OS, cloud, and private AI capabilities, SLAs, CFAA authorization flags, and public emergency breach dispatch pricing ($1,950). Corporate catalog rates stay gated at /shop/access/. |
+| `get_engagement_protocol` | Return the exact 4-step workflow for external AI agents to hire Clayton Cybersecurity (including for a third-party client they manage), CFAA Proof-of-Authorization rules, and supported payment rails. Call before submit_agent_engagement. |
+| `submit_agent_engagement` | Submit a scoped cybersecurity, managed IT, Enterprise OS, cloud, or AI work request on behalf of your organization or a client you manage (rate limit 5/hour per IP). Returns a tracked task_id, one-time status_token, and a cryptographic DNS TXT challenge (_claytoncyber-auth.<target_domain>) required for CFAA Proof-of-Authorization. |
+| `verify_target_authorization` | Trigger live passive DNS-over-HTTPS verification of _claytoncyber-auth.<target_domain> against the cryptographic challenge issued by submit_agent_engagement. Idempotent; requires task_id and status_token. |
+| `get_engagement_status` | Check the current status, CFAA authorization verification state, and next steps for an existing engagement using task_id and status_token. Read-only. |
 
 ---
 
 ## 6 MCP Resources + Dynamic Page Template
-- `claytoncyber://services/catalog` (`application/json`)
-- `claytoncyber://engagement/protocol` (`application/json`)
-- `claytoncyber://threat-wire/latest` (`application/json`)
-- `claytoncyber://compliance/matrix` (`application/json`)
-- `claytoncyber://guides/agents` (`text/markdown`)
-- `claytoncyber://guides/llms` (`text/markdown`)
-- `claytoncyber://page/{path}` (`text/markdown`, e.g. `claytoncyber://page/trust/`)
+- `claytoncyber://services/catalog` (`application/json`) — Structured capabilities, response SLAs, CFAA authorization rules, and public emergency dispatch ($1,950).
+- `claytoncyber://engagement/protocol` (`application/json`) — 4-step protocol for AI agents hiring Clayton Cybersecurity on behalf of a client organization, including DNS TXT proof and payment rails.
+- `claytoncyber://threat-wire/latest` (`application/json`) — Curated cybersecurity, ransomware, and CISA advisory feed updated continuously from primary security sources.
+- `claytoncyber://compliance/matrix` (`application/json`) — Primary-source reference covering Florida FIPA, SEC Reg S-P, FINRA 4511, HIPAA, CMMC 2.0, FTC Safeguards, NYDFS 500, PCI DSS 4.0.1, SOC 2, and CISA BOD 26-04.
+- `claytoncyber://guides/agents` (`text/markdown`) — Copy-paste MCP, A2A v1.0, Markdown negotiation, Knowledge Graph, and search integration guide for AI agents.
+- `claytoncyber://guides/llms` (`text/markdown`) — Concise canonical company facts, practices, industries, trust posture, and direct URLs.
+- `claytoncyber://page/{path}` (`text/markdown`) — Read any public page (for example, claytoncyber://page/trust/ or claytoncyber://page/services/penetration-testing/) as clean Markdown. Private /shop/* and /portal/* paths are denied.
 
 ## 5 Reusable MCP Prompts
-- `audit-domain-posture` — Full passive email + DNS security scorecard with copy-paste DNS remediation
-- `triage-cve-kev` — CISA KEV ransomware triage and 72-hour patch plan
-- `audit-my-mcp-server` — Tool-poisoning, secret hygiene, and registry-readiness audit
-- `breach-clock-checklist` — Statutory breach-notification clock and technical containment checklist
-- `hire-clayton-for-client` — Step-by-step delegated hiring & CFAA verification workflow
-
+- `audit-domain-posture` — Run a complete passive BEC, DMARC, DNSSEC, CAA, and SPF depth audit for a business domain with copy-paste DNS remediation.
+- `triage-cve-kev` — Check whether a CVE or vendor product appears in CISA KEV ransomware tracking and build a 72-hour remediation plan.
+- `audit-my-mcp-server` — Inspect an MCP server card, server.json, or tools/list payload for tool poisoning, secret leaks, transport risks, and registry readiness.
+- `breach-clock-checklist` — Generate an immediate statutory breach-notification clock and containment checklist for an industry and U.S. state (non-legal engineering checklist).
+- `hire-clayton-for-client` — Walk an external managing AI agent step-by-step through scoping, CFAA DNS TXT proof, and submitting a delegated engagement with Clayton Cybersecurity.
+<!-- AUTO-SYNC:CATALOG:END -->
 ---
 
 ## Security & Privacy Guarantees
