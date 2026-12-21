@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 15/15 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 18/18 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -56,7 +56,7 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 15 Public Tools (v3.0.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 18 Public Tools (v3.1.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -69,6 +69,9 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 | `get_threat_wire` | Return curated executive cybersecurity, ransomware, and infrastructure advisories from Clayton Cybersecurity's continuously updated Threat Wire feed (CISA, Krebs, BleepingComputer, SANS ISC, The Record). Read-only KV lookup. |
 | `analyze_http_security_headers` | Deterministically grade pasted HTTP response headers (HSTS, CSP, X-Content-Type-Options, clickjacking protection, Referrer-Policy, Permissions-Policy, COOP, Set-Cookie flags, banner leakage) without making any outbound network call. Returns an A-F grade and hardened replacement headers. |
 | `assess_security_readiness` | Calculate a deterministic 0-100 cybersecurity, ransomware resilience, and owned-software readiness scorecard from basic operational posture answers. Returns a posture band, prioritized control gaps, and recommended claytoncyber.com playbooks without exposing gated pricing. |
+| `lookup_data_brokers` | Search Clayton Cybersecurity's curated 63-broker directory (people-search sites like Spokeo/Whitepages/BeenVerified, marketing lists, B2B aggregators) by keyword, region (us/eu/global), category, or opt-out channel. Zero auth, zero PII stored; returns official privacy emails, opt-out URLs, statutory windows, and managed Executive Privacy upgrade options (x402 Base USDC, direct crypto 5% off, or credit card). |
+| `generate_data_broker_opt_out_kit` | Generate ready-to-send statutory data deletion and do-not-sell/marketing opt-out email drafts (citing FL FDBR, CCPA/CPRA, TX TDPSA, VA VCDPA, CO CPA, CT CTDPA, or EU/UK GDPR) plus web-form instructions for up to 15 brokers. Strictly stateless: uses safe placeholders ([FULL NAME], [YOUR EMAIL]) by default, stores zero PII, and sends zero emails from Clayton servers so your own AI agent can send directly, or upgrade to Clayton Managed Executive Privacy. |
+| `classify_broker_reply` | Deterministically classify a pasted data-broker reply email ($0 LLM, zero storage) into confirmed_removed, verification_needed, web_form_required, id_or_poa_requested, acknowledged_pending, rejected_or_exempt, or bounced, validate safe HTTPS confirmation links, and return next steps + statutory escalation authority. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
@@ -83,21 +86,23 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 
 ---
 
-## 6 MCP Resources + Dynamic Page Template
+## 7 MCP Resources + Dynamic Page Template
 - `claytoncyber://services/catalog` (`application/json`) — Structured capabilities, response SLAs, CFAA authorization rules, and public emergency dispatch ($1,950).
 - `claytoncyber://engagement/protocol` (`application/json`) — 4-step protocol for AI agents hiring Clayton Cybersecurity on behalf of a client organization, including DNS TXT proof and payment rails.
 - `claytoncyber://threat-wire/latest` (`application/json`) — Curated cybersecurity, ransomware, and CISA advisory feed updated continuously from primary security sources.
 - `claytoncyber://compliance/matrix` (`application/json`) — Primary-source reference covering Florida FIPA, SEC Reg S-P, FINRA 4511, HIPAA, CMMC 2.0, FTC Safeguards, NYDFS 500, PCI DSS 4.0.1, SOC 2, and CISA BOD 26-04.
+- `claytoncyber://privacy/brokers-directory` (`application/json`) — 63 verified and open-source data brokers and people-search sites with privacy emails, opt-out URLs, statutory deadlines, and supervisory authority contacts.
 - `claytoncyber://guides/agents` (`text/markdown`) — Copy-paste MCP, A2A v1.0, Markdown negotiation, Knowledge Graph, and search integration guide for AI agents.
 - `claytoncyber://guides/llms` (`text/markdown`) — Concise canonical company facts, practices, industries, trust posture, and direct URLs.
 - `claytoncyber://page/{path}` (`text/markdown`) — Read any public page (for example, claytoncyber://page/trust/ or claytoncyber://page/services/penetration-testing/) as clean Markdown. Private /shop/* and /portal/* paths are denied.
 
-## 5 Reusable MCP Prompts
+## 6 Reusable MCP Prompts
 - `audit-domain-posture` — Run a complete passive BEC, DMARC, DNSSEC, CAA, and SPF depth audit for a business domain with copy-paste DNS remediation.
 - `triage-cve-kev` — Check whether a CVE or vendor product appears in CISA KEV ransomware tracking and build a 72-hour remediation plan.
 - `audit-my-mcp-server` — Inspect an MCP server card, server.json, or tools/list payload for tool poisoning, secret leaks, transport risks, and registry readiness.
 - `breach-clock-checklist` — Generate an immediate statutory breach-notification clock and containment checklist for an industry and U.S. state (non-legal engineering checklist).
 - `hire-clayton-for-client` — Walk an external managing AI agent step-by-step through scoping, CFAA DNS TXT proof, and submitting a delegated engagement with Clayton Cybersecurity.
+- `remove-me-from-data-brokers` — Generate a zero-PII statutory data-broker and marketing-list opt-out kit for your jurisdiction, classify broker replies, and optionally enroll in Clayton Cybersecurity Managed Executive Privacy.
 <!-- AUTO-SYNC:CATALOG:END -->
 ---
 
