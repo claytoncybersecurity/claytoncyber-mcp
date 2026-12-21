@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 27/27 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 32/32 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -56,7 +56,7 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 27 Public Tools (v3.2.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 32 Public Tools (v3.3.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -80,6 +80,11 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 | `audit_ssl_tls_posture` | Run a strictly passive Cloudflare 1.1.1.1 DNS-over-HTTPS audit of CAA certificate pinning, HTTPS/SVCB records, DANE/TLSA, and DNSSEC (zero direct target connections; 20/hr per IP), and/or inspect a pasted X.509 PEM certificate offline for SHA-256 fingerprint, chain depth, and weak SHA-1 signatures. |
 | `grade_vendor_security` | Deterministically grade a SaaS vendor's security posture and DPA/trust-center excerpt (A-F) against SOC 2, HIPAA, SEC Reg S-P 72-hour breach notice, and Florida FIPA. Detects AI-training traps, vague breach clocks, SSO taxes, and generates exact vendor due-diligence questions. |
 | `calculate_saas_exit_roi` | Deterministically project 3-year and 5-year recurring per-seat SaaS rent burn (factoring annual price escalation and headcount growth) versus running 100% owned software (Enterprise OS) on your own cloud/edge infrastructure. Free, zero auth, zero gated catalog pricing exposed. |
+| `audit_iam_policy_json` | Stateless least-privilege auditor for AWS IAM, GCP IAM, and RBAC policy JSON (max 32 KB). Detects wildcard *:* actions/resources, public '*' / allUsers principals, privilege-escalation actions (iam:PassRole, iam:CreateAccessKey, sts:AssumeRole), and NotAction traps. Free, zero auth, zero storage. |
+| `audit_dockerfile_security` | Stateless Dockerfile CIS benchmark security linter (max 32 KB). Detects root final USER, unpinned :latest base images, curl\|sh remote execution, hardcoded secrets in ENV/ARG, remote ADD URLs, chmod 777, sudo usage, and missing HEALTHCHECK. Free, zero auth, zero storage. |
+| `audit_k8s_manifest_security` | Stateless Kubernetes YAML/JSON workload security linter (max 32 KB). Detects privileged containers, hostNetwork/hostPID/hostIPC, root UID 0, docker.sock/hostPath mounts, dangerous Linux capabilities (SYS_ADMIN/ALL), writable root filesystems, and missing seccomp/resource limits. Free, zero auth, zero storage. |
+| `audit_csp_policy` | Deterministic Content-Security-Policy Level 3 parser & bypass detector (max 8 KB). Flags unsafe-inline, unsafe-eval, wildcard schemes, known public CDN JSONP bypass hosts, and missing object-src/base-uri/frame-ancestors directives, returning a hardened strict-CSP starter. Free, zero auth, zero storage. |
+| `audit_cors_config` | Deterministic CORS security auditor for pasted HTTP response headers or server CORS config snippets (max 16 KB). Flags wildcard+credentials, Origin: null trust, blind Origin reflection, missing Vary: Origin cache poisoning, and weak regex/endsWith origin checks. Free, zero auth, zero storage. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
