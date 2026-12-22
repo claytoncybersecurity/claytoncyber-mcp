@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 44/44 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 50/50 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -56,7 +56,7 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 44 Public Tools (v3.6.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 50 Public Tools (v3.7.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -95,6 +95,12 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 | `map_log_to_mitre_attack` | Deterministic mapper from pasted Windows Security Event IDs (4625, 4688, 4698, 4720, 7045, 1102), Sysmon IDs, CloudTrail actions (StopLogging, CreateAccessKey, PutBucketPolicy), M365 audit events (New-InboxRule), and CLI indicators to MITRE ATT&CK techniques, tactics, and hunt actions. Free, zero auth, zero storage. |
 | `triage_suspicious_url` | Offline structural URL phishing and malware risk analyzer (max 4 KB, strictly zero outbound network fetches). Detects dangerous URI schemes, user@host credential masking, IP literals, Punycode/IDN homographs, brand-impersonation lookalikes, risky TLDs/shorteners, executable downloads, and open-redirect parameters. Free, zero auth, zero storage. |
 | `calculate_cvss4_priority` | CVSS v3.1 / v4.0 vector parser and SSVC/CISA-KEV/EPSS business-context vulnerability patch-urgency calculator. Returns priority tier (P0 24h emergency through P4 90d), remediation SLA, effective risk score, and escalation drivers. Free, zero auth, zero storage. |
+| `lookup_bgp_rpki_routing` | Live RIPEstat BGP routing lookup for any public IPv4/IPv6 address or CIDR prefix: matched prefix, announcing ASNs, RPKI ROA validity (valid, invalid, unknown), and authoritative RIR abuse emails. Free, zero auth, zero SSRF. |
+| `lookup_asn_profile` | Live RIPEstat Autonomous System profile for any public ASN (for example, AS13335): holder organization, RIR allocation block, abuse contacts, and announced IPv4/IPv6 prefixes. Free, zero auth, zero SSRF. |
+| `lookup_openpgp_identity` | Query the Ubuntu OpenPGP HKP keyserver by email, domain, or key fingerprint to discover linked UIDs, fingerprints, algorithms, and key creation/expiry/revocation flags, plus compute RFC 9580 WKD discovery URLs. Free, zero auth. |
+| `lookup_brazil_cnpj` | Live Brazilian Receita Federal corporate registry lookup (via BrasilAPI): legal name, trade name, active status, founding date, CNAE activities, share capital, registered address, and full QSA officers/partners list. Free, zero auth. |
+| `lookup_brazil_domain_rdap` | Live NIC.br / Registro.br authoritative RDAP lookup for any .br domain: registrant entity, tax handle, registration/expiry dates, nameservers, and DNSSEC status. Free, zero auth. |
+| `lookup_ip_passive_exposure` | Keyless Shodan InternetDB passive lookup for any public IPv4 address: open ports, CPE software fingerprints, hostnames, infrastructure tags, and associated CVE IDs without touching the target. Free, zero auth. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
