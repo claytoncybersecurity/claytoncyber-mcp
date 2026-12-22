@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 55/55 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 60/60 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -56,7 +56,7 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 55 Public Tools (v3.8.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 60 Public Tools (v3.9.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -106,6 +106,11 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 | `test_and_audit_regex` | Stateless ReDoS (catastrophic backtracking) security auditor and bounded regex match/capture tester. Flags nested quantifiers, quantified alternations, and chained wildcards before safely executing non-critical patterns against sample strings. Free, zero auth. |
 | `calculate_subnet_cidr` | Deterministic IPv4 CIDR network calculator, subnet splitter, multi-CIDR overlap/containment checker, and RFC 1918/CGNAT/IMDS 169.254.169.254 security classifier. Free, zero auth. |
 | `lint_sql_query_safety` | Stateless SQLite/Postgres/MySQL query and migration safety linter (max 32 KB). Detects unparameterized string interpolation, SQLi tautologies, DELETE/UPDATE without WHERE, destructive DDL, SELECT *, leading-wildcard LIKE, and sensitive PII/secret column projections. Free, zero auth. |
+| `validate_and_diff_json_schema` | Deterministic JSON Schema Draft 7/2020-12 structural linter, sample payload validator, and old_schema vs schema breaking-change diff detector (removed fields, new required fields, narrowed types/enums). Free, zero auth, zero storage. |
+| `audit_openapi_spec` | Stateless OpenAPI 3.0/3.1 and Swagger 2.0 security auditor (JSON or YAML, max 64 KB). Detects non-HTTPS servers, missing securitySchemes, API keys or PII in query params (CWE-598), unauthenticated mutations, missing 429 rate-limit docs, and broken $ref pointers. Free, zero auth. |
+| `audit_terraform_hcl_security` | Stateless Terraform/OpenTofu .tf security auditor (max 32 KB). Detects 0.0.0.0/0 SSH/RDP/DB ingress, public S3/bucket ACLs, missing public_access_block, disabled storage encryption, publicly_accessible databases, IMDSv1, wildcard IAM, and hardcoded secrets. Free, zero auth. |
+| `audit_cookie_and_tracker_headers` | Stateless Set-Cookie and HTML tracker auditor (max 32 KB). Checks Secure, HttpOnly, SameSite, __Host- prefix, and >400d Max-Age violations, and identifies third-party analytics/ad trackers requiring GDPR opt-in or CCPA GPC opt-out. Free, zero auth. |
+| `estimate_cyber_insurance_readiness` | Deterministic 12-control cyber-insurance underwriting readiness scorer (MFA, immutable backups, continuous EDR/MDR, PAM, KEV patching, DMARC, FIDO2, pentest, SIEM, IR tabletop, EOL removal, TPRM). Returns eligibility tier, hard decline blockers, and 30/60/90-day roadmap. Free, zero auth. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
