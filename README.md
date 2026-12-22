@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 50/50 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 55/55 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -56,7 +56,7 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 50 Public Tools (v3.7.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 55 Public Tools (v3.8.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -101,6 +101,11 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 | `lookup_brazil_cnpj` | Live Brazilian Receita Federal corporate registry lookup (via BrasilAPI): legal name, trade name, active status, founding date, CNAE activities, share capital, registered address, and full QSA officers/partners list. Free, zero auth. |
 | `lookup_brazil_domain_rdap` | Live NIC.br / Registro.br authoritative RDAP lookup for any .br domain: registrant entity, tax handle, registration/expiry dates, nameservers, and DNSSEC status. Free, zero auth. |
 | `lookup_ip_passive_exposure` | Keyless Shodan InternetDB passive lookup for any public IPv4 address: open ports, CPE software fingerprints, hostnames, infrastructure tags, and associated CVE IDs without touching the target. Free, zero auth. |
+| `audit_github_actions_workflow` | Stateless GitHub Actions .github/workflows/*.yml security auditor (max 32 KB). Detects unpinned action tags (missing 40-char commit SHA), pull_request_target pwn-request checkouts, ${{ github.event.* }} script injection, permissions: write-all, and self-hosted PR runners. Free, zero auth, zero storage. |
+| `parse_and_explain_cron` | Deterministic 5-field and 6-field cron expression parser (supports macros like @daily and weekday/month names). Returns plain-English summary, next 1-10 exact UTC ISO-8601 run timestamps, and thundering-herd or POSIX day-OR warnings. Free, zero auth. |
+| `test_and_audit_regex` | Stateless ReDoS (catastrophic backtracking) security auditor and bounded regex match/capture tester. Flags nested quantifiers, quantified alternations, and chained wildcards before safely executing non-critical patterns against sample strings. Free, zero auth. |
+| `calculate_subnet_cidr` | Deterministic IPv4 CIDR network calculator, subnet splitter, multi-CIDR overlap/containment checker, and RFC 1918/CGNAT/IMDS 169.254.169.254 security classifier. Free, zero auth. |
+| `lint_sql_query_safety` | Stateless SQLite/Postgres/MySQL query and migration safety linter (max 32 KB). Detects unparameterized string interpolation, SQLi tautologies, DELETE/UPDATE without WHERE, destructive DDL, SELECT *, leading-wildcard LIKE, and sensitive PII/secret column projections. Free, zero auth. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
