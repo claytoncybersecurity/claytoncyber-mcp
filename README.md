@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 39/39 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 44/44 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -56,7 +56,7 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 39 Public Tools (v3.5.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 44 Public Tools (v3.6.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -90,6 +90,11 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 | `audit_ssh_config_hardening` | Stateless OpenSSH sshd_config CIS benchmark security grader (max 32 KB). Detects PermitRootLogin, PasswordAuthentication, PermitEmptyPasswords, SSH Protocol 1, weak ciphers/MACs/KexAlgorithms, X11/agent/TCP forwarding, high MaxAuthTries, and missing AllowUsers/AllowGroups. Free, zero auth, zero storage. |
 | `audit_nginx_caddy_tls_config` | Stateless Nginx, Apache, and Caddy TLS/proxy security linter (max 32 KB). Detects deprecated SSLv3/TLS 1.0/1.1, weak ciphers, missing HSTS, autoindex directory listing, Nginx off-by-slash alias traversal, add_header inheritance traps, and disabled upstream TLS verification. Free, zero auth, zero storage. |
 | `check_password_policy_nist` | Deterministic NIST SP 800-63B-4 password, passphrase, and phishing-resistant MFA compliance grader. Flags short lengths, max-length truncation (<64), prohibited 90-day periodic rotation, mandatory complexity rules, security questions, missing breach checks, and SMS-only MFA. Free, zero auth, zero storage. |
+| `extract_and_defang_iocs` | Deterministic IOC extractor and defanger (max 32 KB). Pulls and deduplicates URLs, domains, public/private IPv4, IPv6, emails, SHA256/SHA1/MD5 hashes, CVEs, MITRE ATT&CK technique IDs, and BTC/ETH wallets in safe defanged format. Free, zero auth, zero storage. |
+| `generate_incident_response_playbook` | Structured first-60-minutes containment, forensic preservation, do-not-do checklist, executive communications, and statutory notification-clock playbook (FL FIPA, HIPAA, SEC Reg S-P, NYDFS, DFARS, FBI IC3) by incident type and industry/state. Free, zero auth, zero storage. |
+| `map_log_to_mitre_attack` | Deterministic mapper from pasted Windows Security Event IDs (4625, 4688, 4698, 4720, 7045, 1102), Sysmon IDs, CloudTrail actions (StopLogging, CreateAccessKey, PutBucketPolicy), M365 audit events (New-InboxRule), and CLI indicators to MITRE ATT&CK techniques, tactics, and hunt actions. Free, zero auth, zero storage. |
+| `triage_suspicious_url` | Offline structural URL phishing and malware risk analyzer (max 4 KB, strictly zero outbound network fetches). Detects dangerous URI schemes, user@host credential masking, IP literals, Punycode/IDN homographs, brand-impersonation lookalikes, risky TLDs/shorteners, executable downloads, and open-redirect parameters. Free, zero auth, zero storage. |
+| `calculate_cvss4_priority` | CVSS v3.1 / v4.0 vector parser and SSVC/CISA-KEV/EPSS business-context vulnerability patch-urgency calculator. Returns priority tier (P0 24h emergency through P4 90d), remediation SLA, effective risk score, and escalation drivers. Free, zero auth, zero storage. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
