@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 72/72 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 76/76 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -86,7 +86,7 @@ Server Card: `https://claytoncyber.com/.well-known/mcp/osint-server-card.json`
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 72 Public Tools (v3.12.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 76 Public Tools (v3.13.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -153,6 +153,10 @@ Server Card: `https://claytoncyber.com/.well-known/mcp/osint-server-card.json`
 | `audit_k8s_rbac_manifest` | Stateless Kubernetes RBAC Role, ClusterRole, RoleBinding, ClusterRoleBinding, and ServiceAccount auditor (YAML or JSON, max 32 KB). Flags cluster-admin, wildcard verbs/resources/apiGroups, secrets access, pods/exec, nodes/proxy, impersonate/escalate/bind, anonymous bindings, and default ServiceAccounts. Free, zero auth. |
 | `audit_webhook_security_config` | Stateless webhook security auditor covering HTTPS, outbound SSRF/metadata targets, HMAC-SHA256/Ed25519 verification, constant-time comparison, replay timestamp windows (<=300s), TLS verify, payload caps, and hardcoded signing secrets (zero echoing). Returns a reference baseline when called with {}. Free, zero auth. |
 | `analyze_security_log_anomalies` | Stateless batch analyzer for JSONL, syslog, HTTP access, CloudTrail, or K8s audit logs (max 32 KB). Flags brute-force auth bursts, 5xx spikes, traversal/SQLi/SSRF/JNDI probes, privileged IAM/audit-tamper actions, and logged secrets/PII (zero raw secret echoing) with MITRE ATT&CK tags. Free, zero auth. |
+| `audit_agent_skill_md` | Stateless security auditor for SKILL.md, AGENTS.md, CLAUDE.md, or .cursorrules files (max 32 KB). Detects invisible Unicode/BiDi smuggling, hidden HTML comment steering, prompt-override/concealment directives, pipe-to-shell RCE, credential harvesting, exfil webhooks, and hardcoded secrets (zero echoing). Free, zero auth. |
+| `audit_helm_values_security` | Stateless Helm values.yaml or chart config auditor (YAML or JSON, max 32 KB). Flags privileged containers, host namespaces, root UIDs, dangerous Linux caps, mutable latest tags, cluster-admin RBAC, disabled NetworkPolicy/TLS, missing limits, and hardcoded credentials (zero echoing). Free, zero auth. |
+| `audit_saml_metadata_xml` | Stateless SAML 2.0 EntityDescriptor XML auditor with strict XXE rejection (max 32 KB). Flags plaintext HTTP or internal SSRF endpoints, disabled WantAssertionsSigned/AuthnRequestsSigned, weak SHA-1/MD5/3DES algorithms, HTTP-Redirect ACS bindings, expired validUntil, missing certs, and leaked secrets. Free, zero auth. |
+| `audit_x509_cert_pem` | Stateless ASN.1 DER X.509 PEM certificate and chain inspector (up to 6 certs, max 32 KB, zero outbound fetch). Extracts subject/issuer, SANs, validity/expiry, CA/B Forum lifespan (>398d/>200d), signature algorithm (flags SHA-1/MD5), RSA/ECDSA/Ed25519 key strength, self-signed leaf, and accidentally pasted PEM private keys (zero echoing). Free, zero auth. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
