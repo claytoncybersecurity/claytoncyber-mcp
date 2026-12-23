@@ -55,6 +55,36 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 
 ---
 
+## Focused Vertical Endpoints
+
+In addition to the full 68-tool server at `https://claytoncyber.com/mcp`, four focused, read-only, keyless Streamable HTTP vertical endpoints expose only on-topic tools (rejecting out-of-scope tool calls):
+
+### OSINT Endpoint (`https://claytoncyber.com/mcp/osint`)
+Dedicated 8-tool passive, keyless OSINT server (`claytoncyber-osint`, zero API keys, zero caller query logging, edge-cached and rate-limited at `30/hr` per IP and `300/hr` per upstream):
+- `lookup_bgp_rpki_routing` — RIPEstat BGP prefix announcements, announcing ASNs, RPKI ROA validity (`valid`/`invalid`/`unknown`), and authoritative RIR abuse contacts.
+- `lookup_asn_profile` — RIPEstat ASN holder organization, RIR allocation block, abuse contacts, and announced IPv4/IPv6 prefixes.
+- `lookup_openpgp_identity` — Ubuntu OpenPGP HKP keyserver identity lookup (fingerprints, UIDs, key dates/flags) and RFC 9580 WKD URL derivation.
+- `lookup_brazil_cnpj` — Brazilian Receita Federal corporate registry and QSA partners/officers via BrasilAPI.
+- `lookup_brazil_domain_rdap` — NIC.br / Registro.br authoritative `.br` RDAP registrant, entity handles, nameservers, and DNSSEC status.
+- `lookup_ip_passive_exposure` — Keyless Shodan InternetDB passive open ports, CPEs, hostnames, tags, and CVEs.
+- `lookup_data_brokers` — Directory of 63 commercial people-search and data brokers with opt-out links, privacy emails, and statutory request windows.
+- `extract_and_defang_iocs` — Deterministic IOC extractor and defanger (IPs, domains, URLs, emails, hashes, CVEs, wallets, ATT&CK IDs).
+
+```bash
+curl -sS -X POST https://claytoncyber.com/mcp/osint \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+Server Card: `https://claytoncyber.com/.well-known/mcp/osint-server-card.json`
+
+### Other Vertical Scopes
+- **DevSecOps (`https://claytoncyber.com/mcp/devsecops`):** 22 static IaC, Cloud IAM, Dockerfile, Kubernetes, Docker Compose, GitHub Actions, OpenAPI, GraphQL, `.env`, TLS, SSH, and JWT auditors (`/.well-known/mcp/devsecops-server-card.json`).
+- **SecOps & AI Safety (`https://claytoncyber.com/mcp/secops`):** 19 defensive SecOps, prompt-injection, MCP/A2A auditing, secrets/PII, SQLi, email/URL/DMARC triage, MITRE ATT&CK, CVSS4, and RFC 6962 Merkle tools (`/.well-known/mcp/secops-server-card.json`).
+- **Privacy (`https://claytoncyber.com/mcp/privacy`):** 4 data-broker directory, statutory opt-out kit, broker-reply classifier, and GDPR/CCPA cookie/tracker tools (`/.well-known/mcp/privacy-server-card.json`).
+
+---
+
 <!-- AUTO-SYNC:CATALOG:START -->
 ## 68 Public Tools (v3.11.0 · Zero SSRF · Strictly Passive Diagnostics)
 
