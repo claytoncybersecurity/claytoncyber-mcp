@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 68/68 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 72/72 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -86,7 +86,7 @@ Server Card: `https://claytoncyber.com/.well-known/mcp/osint-server-card.json`
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 68 Public Tools (v3.11.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 72 Public Tools (v3.12.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -149,6 +149,10 @@ Server Card: `https://claytoncyber.com/.well-known/mcp/osint-server-card.json`
 | `audit_docker_compose_security` | Stateless Docker Compose YAML security linter (max 32 KB). Detects privileged mode, docker.sock mounts, host namespaces, dangerous Linux capabilities, exposed database/Redis ports, hardcoded environment secrets, unpinned images, and missing hardening options. Free, zero auth. |
 | `audit_dotenv_config` | Stateless .env and CI environment block auditor (max 32 KB, never stores or echoes raw values). Detects live cloud/API keys, inline DB passwords, disabled TLS verification, wildcard CORS, debug flags, weak default secrets, and duplicate key overrides. Free, zero auth. |
 | `audit_graphql_schema_security` | Stateless GraphQL SDL and server-config security auditor (max 32 KB). Detects introspection/GraphiQL/stacktrace flags, batching DoS, mutations lacking @auth directives, unbounded list queries, recursive type cycles, and exposed PII/credential fields. Free, zero auth. |
+| `audit_mcp_oauth_cimd` | Stateless MCP OAuth 2.1, RFC 9728 Protected Resource Metadata, RFC 8414 Authorization Server, and Client ID Metadata Document (CIMD) auditor (max 32 KB). Checks HTTPS/SSRF, mandatory PKCE S256, RFC 8707 resource binding, open DCR, legacy grants, wildcard redirects, broad scopes, and leaked secrets. Free, zero auth. |
+| `audit_k8s_rbac_manifest` | Stateless Kubernetes RBAC Role, ClusterRole, RoleBinding, ClusterRoleBinding, and ServiceAccount auditor (YAML or JSON, max 32 KB). Flags cluster-admin, wildcard verbs/resources/apiGroups, secrets access, pods/exec, nodes/proxy, impersonate/escalate/bind, anonymous bindings, and default ServiceAccounts. Free, zero auth. |
+| `audit_webhook_security_config` | Stateless webhook security auditor covering HTTPS, outbound SSRF/metadata targets, HMAC-SHA256/Ed25519 verification, constant-time comparison, replay timestamp windows (<=300s), TLS verify, payload caps, and hardcoded signing secrets (zero echoing). Returns a reference baseline when called with {}. Free, zero auth. |
+| `analyze_security_log_anomalies` | Stateless batch analyzer for JSONL, syslog, HTTP access, CloudTrail, or K8s audit logs (max 32 KB). Flags brute-force auth bursts, 5xx spikes, traversal/SQLi/SSRF/JNDI probes, privileged IAM/audit-tamper actions, and logged secrets/PII (zero raw secret echoing) with MITRE ATT&CK tags. Free, zero auth. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
