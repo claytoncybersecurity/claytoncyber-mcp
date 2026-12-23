@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 64/64 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 68/68 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -56,7 +56,7 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 64 Public Tools (v3.10.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 68 Public Tools (v3.11.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -115,6 +115,10 @@ curl -sS -X POST https://claytoncyber.com/mcp \
 | `audit_sbom_dependencies` | Stateless dependency & SBOM auditor (package.json, requirements.txt, go.mod, CycloneDX, SPDX, max 64 KB). Detects suspicious install lifecycle scripts, known typosquats, unpinned or plaintext HTTP/git deps, dependency confusion risks, missing SBOM hashes, and copyleft licenses. Free, zero auth. |
 | `generate_security_policy_template` | Deterministic security policy skeleton generator tailored by organization, industry, and compliance frameworks (SOC 2, HIPAA, SEC Reg S-P, CMMC, Florida FIPA, PCI DSS, GDPR, ISO 27001). Zero PII stored; operational template only (not legal advice). Free, zero auth. |
 | `estimate_cloud_egress_and_ai_tco` | Deterministic cloud egress (AWS S3, GCP, Azure Blob vs Cloudflare R2 $0 egress) and LLM API token FinOps TCO estimator with prompt-caching savings and private GPU break-even guidance. Uses public list rates only. Free, zero auth. |
+| `audit_a2a_agent_card` | Stateless A2A Protocol v1.0/v0.3 Agent Card auditor (max 32 KB). Checks HTTPS enforcement, supportedInterfaces, skills completeness, invisible Unicode or prompt-injection poisoning, leaked credentials, and cryptographic SEAL/signature attestation. Free, zero auth. |
+| `audit_docker_compose_security` | Stateless Docker Compose YAML security linter (max 32 KB). Detects privileged mode, docker.sock mounts, host namespaces, dangerous Linux capabilities, exposed database/Redis ports, hardcoded environment secrets, unpinned images, and missing hardening options. Free, zero auth. |
+| `audit_dotenv_config` | Stateless .env and CI environment block auditor (max 32 KB, never stores or echoes raw values). Detects live cloud/API keys, inline DB passwords, disabled TLS verification, wildcard CORS, debug flags, weak default secrets, and duplicate key overrides. Free, zero auth. |
+| `audit_graphql_schema_security` | Stateless GraphQL SDL and server-config security auditor (max 32 KB). Detects introspection/GraphiQL/stacktrace flags, batching DoS, mutations lacking @auth directives, unbounded list queries, recursive type cycles, and exposed PII/credential fields. Free, zero auth. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
