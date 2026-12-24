@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 80/80 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 84/84 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -86,7 +86,7 @@ Server Card: `https://claytoncyber.com/.well-known/mcp/osint-server-card.json`
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 80 Public Tools (v3.14.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 84 Public Tools (v3.15.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -161,6 +161,10 @@ Server Card: `https://claytoncyber.com/.well-known/mcp/osint-server-card.json`
 | `audit_cloudflare_waf_rules` | Stateless Cloudflare WAF custom rule, Wirefilter expression, and Terraform ruleset auditor. Flags spoofable header bypasses (User-Agent/Referer/XFF), broad CIDRs, unnormalized path matching, unconditional true skips, and log-only critical blocks. Returns sample on {}. Free, zero auth. |
 | `lint_robots_and_llms_txt_ai_readiness` | Stateless AEO/GEO linter for robots.txt and llms.txt. Flags blocked AI answer bots (OAI-SearchBot, Claude-SearchBot, PerplexityBot), missing Sitemap, sensitive Disallow recon leaks, llmstxt.org structure, relative URLs, and prompt-injection/Unicode smuggling. Returns sample on {}. Free, zero auth. |
 | `audit_git_supply_chain_config` | Stateless Git & CI supply-chain auditor for .gitconfig, CODEOWNERS, branch-protection JSON, .npmrc/.pypirc, and .pre-commit-config.yaml. Flags disabled signing/TLS verify, unpinned hook revs, plaintext registry tokens (zero echo), force-push, and weak PR reviews. Returns sample on {}. Free, zero auth. |
+| `audit_gcp_iam_and_gcs_policy` | Stateless GCP IAM & GCS bucket auditor. Flags allUsers/allAuthenticatedUsers public access, primitive owner/editor roles, IAM privilege-escalation roles, disabled uniformBucketLevelAccess, missing publicAccessPrevention, and leaked SA keys (zero echo). Returns sample on {}. Free, zero auth. |
+| `audit_azure_nsg_and_rbac` | Stateless Azure NSG & RBAC JSON/ARM/Bicep auditor. Flags Internet-exposed SSH/RDP/SMB/DB/wildcard ports, wildcard RBAC actions ['*'], root/subscription Owner/Contributor assignments, and leaked SAS/AccountKey secrets (zero echo). Returns sample on {}. Free, zero auth. |
+| `audit_systemd_service_hardening` | Stateless Linux systemd .service unit auditor mapped to systemd-analyze security exposure. Flags root execution, missing NoNewPrivileges/ProtectSystem/ProtectHome/PrivateTmp/SystemCallFilter, dangerous Linux capabilities, unsafe ExecStart, and inline env secrets (zero echo). Returns sample on {}. Free, zero auth. |
+| `audit_oidc_jwt_claims_and_jwks` | Stateless OIDC JWT claims, public JWKS, discovery, and GitHub Actions OIDC trust auditor. Flags exposed private JWK parameters (zero echo), symmetric keys in JWKS, weak RSA <2048b, alg:none, missing iss/aud/exp, long TTLs, HTTP issuers, and wildcard repo:* OIDC trust. Returns sample on {}. Free, zero auth. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
