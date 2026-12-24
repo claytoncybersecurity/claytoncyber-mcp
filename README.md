@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 84/84 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 88/88 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -21,6 +21,30 @@ Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https
 ---
 
 <!-- AUTO-SYNC:VERTICALS:START -->
+## Focused Defensive Security Endpoints (Recommended for Security & DevSecOps Agents)
+
+For security-only workflows without company-site search or delegated-engagement tools, connect directly to one of the read-only, scoped vertical endpoints (each rejects out-of-scope tool calls):
+
+| Vertical Endpoint | Focus | Server Card |
+|---|---|---|
+| `https://claytoncyber.com/mcp/secops` | Defensive SecOps, AI/MCP/A2A & skill auditing, log/email/URL triage, cloud & supply-chain security | `/.well-known/mcp/secops-server-card.json` |
+| `https://claytoncyber.com/mcp/devsecops` | Static DevSecOps, CI/CD, IaC, multi-cloud IAM, DB TLS, API gateway, SLSA, K8s & TLS auditors | `/.well-known/mcp/devsecops-server-card.json` |
+| `https://claytoncyber.com/mcp/osint` | Keyless passive OSINT (8 tools: RIPEstat BGP/RPKI/ASN, OpenPGP HKP/WKD, Brazil CNPJ/RDAP, Shodan InternetDB, brokers, IOCs) | `/.well-known/mcp/osint-server-card.json` |
+| `https://claytoncyber.com/mcp/privacy` | Data-broker directory, statutory opt-out kits, reply classification & GDPR/CCPA cookie/tracker auditing | `/.well-known/mcp/privacy-server-card.json` |
+
+### Quick Connect — Focused Security Endpoints
+```json
+{
+  "mcpServers": {
+    "claytoncyber-secops": { "type": "streamable-http", "url": "https://claytoncyber.com/mcp/secops" },
+    "claytoncyber-devsecops": { "type": "streamable-http", "url": "https://claytoncyber.com/mcp/devsecops" },
+    "claytoncyber-osint": { "type": "streamable-http", "url": "https://claytoncyber.com/mcp/osint" }
+  }
+}
+```
+
+### Full Catalog Endpoint (Security Utilities + Site Search & Delegated Engagement)
+The root `https://claytoncyber.com/mcp` endpoint exposes all 88 tools (both the defensive security utilities above and Clayton Cybersecurity's site search, service catalog, and CFAA-verified delegated engagement tools).
 <!-- AUTO-SYNC:VERTICALS:END -->
 
 ### Instant `curl` Smoke Test (Focused Security Endpoint)
@@ -33,7 +57,7 @@ curl -sS -X POST https://claytoncyber.com/mcp/secops \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 84 Public Tools (v3.15.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 88 Public Tools (v3.16.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -112,6 +136,10 @@ curl -sS -X POST https://claytoncyber.com/mcp/secops \
 | `audit_azure_nsg_and_rbac` | Stateless Azure NSG & RBAC JSON/ARM/Bicep auditor. Flags Internet-exposed SSH/RDP/SMB/DB/wildcard ports, wildcard RBAC actions ['*'], root/subscription Owner/Contributor assignments, and leaked SAS/AccountKey secrets (zero echo). Returns sample on {}. Free, zero auth. |
 | `audit_systemd_service_hardening` | Stateless Linux systemd .service unit auditor mapped to systemd-analyze security exposure. Flags root execution, missing NoNewPrivileges/ProtectSystem/ProtectHome/PrivateTmp/SystemCallFilter, dangerous Linux capabilities, unsafe ExecStart, and inline env secrets (zero echo). Returns sample on {}. Free, zero auth. |
 | `audit_oidc_jwt_claims_and_jwks` | Stateless OIDC JWT claims, public JWKS, discovery, and GitHub Actions OIDC trust auditor. Flags exposed private JWK parameters (zero echo), symmetric keys in JWKS, weak RSA <2048b, alg:none, missing iss/aud/exp, long TTLs, HTTP issuers, and wildcard repo:* OIDC trust. Returns sample on {}. Free, zero auth. |
+| `audit_gitlab_ci_pipeline` | Stateless .gitlab-ci.yml supply-chain auditor: detects hardcoded secrets (zero echo), curl\|sh, DinD TLS disabled, untrusted CI variable injection, unpinned images, floating includes, allow_failure on security jobs, and CI_DEBUG_TRACE. Sample on {}. |
+| `audit_database_connection_and_tls_config` | Stateless Postgres/MySQL/MongoDB/Redis/MSSQL URI and pg_hba/redis.conf auditor: flags sslmode=disable/prefer, disabled TLS, superuser accounts, inline passwords (zero echo), public 0.0.0.0 bind, trust/md5 auth, and missing query timeouts. Sample on {}. |
+| `audit_api_gateway_rate_limit` | Stateless Nginx/Envoy/Kong/Traefik/API Gateway auditor: checks missing or lax rate limits, spoofable X-Forwarded-For keys, exposed /admin or /metrics routes, plaintext HTTP upstreams, wildcard CORS+creds, body limits, timeouts, and secrets. Sample on {}. |
+| `audit_slsa_provenance_attestation` | Stateless in-toto Statement, SLSA Provenance v0.2/v1, and Sigstore DSSE bundle auditor: validates SHA-256 subjects, hosted builder IDs, pinned commit dependencies, DSSE signatures, Rekor tlog entries, and estimates SLSA Build Level (L0-L3). Sample on {}. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
