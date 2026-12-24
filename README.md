@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 92/92 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 96/96 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -44,7 +44,7 @@ For security-only workflows without company-site search or delegated-engagement 
 ```
 
 ### Full Catalog Endpoint (Security Utilities + Site Search & Delegated Engagement)
-The root `https://claytoncyber.com/mcp` endpoint exposes all 92 tools (both the defensive security utilities above and Clayton Cybersecurity's site search, service catalog, and CFAA-verified delegated engagement tools).
+The root `https://claytoncyber.com/mcp` endpoint exposes all 96 tools (both the defensive security utilities above and Clayton Cybersecurity's site search, service catalog, and CFAA-verified delegated engagement tools).
 <!-- AUTO-SYNC:VERTICALS:END -->
 
 ### Instant `curl` Smoke Test (Focused Security Endpoint)
@@ -57,7 +57,7 @@ curl -sS -X POST https://claytoncyber.com/mcp/secops \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 92 Public Tools (v3.17.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 96 Public Tools (v3.18.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -144,6 +144,10 @@ curl -sS -X POST https://claytoncyber.com/mcp/secops \
 | `audit_supply_chain_lockfile` | Supply-chain lockfile auditor (package-lock, pnpm, yarn, poetry, Cargo, go.sum): missing/weak integrity hashes, HTTP or untrusted registries, embedded creds, git deps, install scripts, and typosquats. Sample on {}. |
 | `audit_http_cache_and_proxy_smuggling` | HTTP Request Smuggling (CL.TE/TE.CL/H2) & Web Cache Poisoning/Deception auditor for Nginx/Envoy/HAProxy/CDN configs or raw headers: dual CL+TE, unkeyed X-Forwarded-Host, and cached auth/CORS leaks. Sample on {}. |
 | `audit_ai_model_gateway_policy` | LiteLLM/Cloudflare/Kong/Envoy AI Gateway policy auditor: hardcoded provider keys (zero echo), missing spend/RPM budgets or guardrails, wildcard models/tools, unpinned MCP rug-pull risk, and raw prompt logging. Sample on {}. |
+| `audit_cicd_oidc_trust_policy` | AWS IAM, GCP WIF, and Azure federated OIDC trust policy auditor for GitHub Actions/GitLab CI/Terraform Cloud: wildcard principals or sub claims, missing aud/branch/env scope, pull_request takeover risk, and plaintext issuers. Sample on {}. |
+| `audit_envoy_istio_service_mesh` | Istio PeerAuthentication/AuthorizationPolicy/Gateway and Envoy proxy auditor: DISABLE/PERMISSIVE mTLS, ALLOW-all rules, exposed admin interfaces, untrusted XFF hops, disabled path normalization, and weak TLS. Sample on {}. |
+| `audit_postgres_rls_and_schema_security` | PostgreSQL/Supabase/Neon SQL DDL auditor: tables missing ENABLE/FORCE RLS, USING(true) bypasses, SECURITY DEFINER without search_path, PUBLIC/anon grants, BYPASSRLS roles, and client user_metadata trust. Sample on {}. |
+| `audit_mobile_app_transport_security` | iOS Info.plist (ATS) and AndroidManifest.xml/network_security_config.xml auditor: arbitrary HTTP loads, usesCleartextTraffic, debuggable, allowBackup, release user-CA trust, exported components without permissions, and embedded secrets. Sample on {}. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
