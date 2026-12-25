@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 100/100 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 104/104 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -44,7 +44,7 @@ For security-only workflows without company-site search or delegated-engagement 
 ```
 
 ### Full Catalog Endpoint (Security Utilities + Site Search & Delegated Engagement)
-The root `https://claytoncyber.com/mcp` endpoint exposes all 100 tools (both the defensive security utilities above and Clayton Cybersecurity's site search, service catalog, and CFAA-verified delegated engagement tools).
+The root `https://claytoncyber.com/mcp` endpoint exposes all 104 tools (both the defensive security utilities above and Clayton Cybersecurity's site search, service catalog, and CFAA-verified delegated engagement tools).
 <!-- AUTO-SYNC:VERTICALS:END -->
 
 ### Instant `curl` Smoke Test (Focused Security Endpoint)
@@ -57,7 +57,7 @@ curl -sS -X POST https://claytoncyber.com/mcp/secops \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 100 Public Tools (v3.19.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 104 Public Tools (v3.20.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -152,6 +152,10 @@ curl -sS -X POST https://claytoncyber.com/mcp/secops \
 | `audit_kafka_rabbitmq_broker_security` | Apache Kafka server.properties/Strimzi & RabbitMQ conf/definitions auditor: PLAINTEXT listeners, allow.everyone, mTLS/authorizer, unauth JMX, remote guest, HTTP management UI, and TLS verify_none. Sample on {}. |
 | `audit_cicd_secret_masking_and_artifacts` | CI/CD secret masking & artifact auditor (GitHub Actions, GitLab CI, Jenkins, Azure): debug trace leaks, set -x/env dumps, secret echo/base64 bypass, .env/.git artifacts, retention-days, and PR artifact poisoning. Sample on {}. |
 | `audit_webrtc_turn_and_sip_security` | coturn turnserver.conf, WebRTC iceServers & SIP/Asterisk/FreeSWITCH auditor: open relay no-auth, missing no-loopback-peers/169.254 SSRF denied-peer-ip, turns: TLS, allowguest, alwaysauthreject, and SRTP encryption. Sample on {}. |
+| `audit_ansible_playbook_security` | Ansible playbook, role & ansible.cfg auditor: plaintext secrets vs !vault, missing no_log, shell Jinja2 injection/curl\|sh, validate_certs:false, host_key_checking, play-level become, 0777/key modes, and unpinned git refs. Sample on {}. |
+| `audit_hashicorp_vault_policy` | HashiCorp Vault / OpenBao HCL/JSON ACL, auth role & vault.hcl auditor: wildcard/control-plane sudo, unconstrained writes, tls_disable, weak TLS, raw_storage_endpoint, excessive TTL, unlimited secret_id, and leaked tokens. Sample on {}. |
+| `audit_opensearch_elasticsearch_security` | OpenSearch & Elasticsearch config/roles auditor: disabled security plugin, HTTP/transport TLS off, verification_mode:none, 0.0.0.0 bind, anonymous auth, wildcard CORS/roles, demo kirk certs, noop audit, and dynamic scripting. Sample on {}. |
+| `audit_api_authz_bola_matrix` | API authorization matrix & OpenAPI route auditor: OWASP API1 BOLA/IDOR missing ownership/tenant checks, API2 unauth mutations, API3 BOPLA mass-assignment fields, API4 uncapped lists, API5 admin BFLA, and client-supplied tenant IDs. Sample on {}. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
