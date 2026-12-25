@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 96/96 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 100/100 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -44,7 +44,7 @@ For security-only workflows without company-site search or delegated-engagement 
 ```
 
 ### Full Catalog Endpoint (Security Utilities + Site Search & Delegated Engagement)
-The root `https://claytoncyber.com/mcp` endpoint exposes all 96 tools (both the defensive security utilities above and Clayton Cybersecurity's site search, service catalog, and CFAA-verified delegated engagement tools).
+The root `https://claytoncyber.com/mcp` endpoint exposes all 100 tools (both the defensive security utilities above and Clayton Cybersecurity's site search, service catalog, and CFAA-verified delegated engagement tools).
 <!-- AUTO-SYNC:VERTICALS:END -->
 
 ### Instant `curl` Smoke Test (Focused Security Endpoint)
@@ -57,7 +57,7 @@ curl -sS -X POST https://claytoncyber.com/mcp/secops \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 96 Public Tools (v3.18.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 100 Public Tools (v3.19.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -148,6 +148,10 @@ curl -sS -X POST https://claytoncyber.com/mcp/secops \
 | `audit_envoy_istio_service_mesh` | Istio PeerAuthentication/AuthorizationPolicy/Gateway and Envoy proxy auditor: DISABLE/PERMISSIVE mTLS, ALLOW-all rules, exposed admin interfaces, untrusted XFF hops, disabled path normalization, and weak TLS. Sample on {}. |
 | `audit_postgres_rls_and_schema_security` | PostgreSQL/Supabase/Neon SQL DDL auditor: tables missing ENABLE/FORCE RLS, USING(true) bypasses, SECURITY DEFINER without search_path, PUBLIC/anon grants, BYPASSRLS roles, and client user_metadata trust. Sample on {}. |
 | `audit_mobile_app_transport_security` | iOS Info.plist (ATS) and AndroidManifest.xml/network_security_config.xml auditor: arbitrary HTTP loads, usesCleartextTraffic, debuggable, allowBackup, release user-CA trust, exported components without permissions, and embedded secrets. Sample on {}. |
+| `audit_cloudformation_template_security` | AWS CloudFormation/SAM YAML/JSON auditor: 0.0.0.0/0 SGs, public S3 ACL/PAB, unencrypted RDS/EBS, wildcard IAM, unauth Lambda URLs, IMDSv1, KMS rotation, and NoEcho secrets. Sample on {}. |
+| `audit_kafka_rabbitmq_broker_security` | Apache Kafka server.properties/Strimzi & RabbitMQ conf/definitions auditor: PLAINTEXT listeners, allow.everyone, mTLS/authorizer, unauth JMX, remote guest, HTTP management UI, and TLS verify_none. Sample on {}. |
+| `audit_cicd_secret_masking_and_artifacts` | CI/CD secret masking & artifact auditor (GitHub Actions, GitLab CI, Jenkins, Azure): debug trace leaks, set -x/env dumps, secret echo/base64 bypass, .env/.git artifacts, retention-days, and PR artifact poisoning. Sample on {}. |
+| `audit_webrtc_turn_and_sip_security` | coturn turnserver.conf, WebRTC iceServers & SIP/Asterisk/FreeSWITCH auditor: open relay no-auth, missing no-loopback-peers/169.254 SSRF denied-peer-ip, turns: TLS, allowguest, alwaysauthreject, and SRTP encryption. Sample on {}. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
