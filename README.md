@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 104/104 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 108/108 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -44,7 +44,7 @@ For security-only workflows without company-site search or delegated-engagement 
 ```
 
 ### Full Catalog Endpoint (Security Utilities + Site Search & Delegated Engagement)
-The root `https://claytoncyber.com/mcp` endpoint exposes all 104 tools (both the defensive security utilities above and Clayton Cybersecurity's site search, service catalog, and CFAA-verified delegated engagement tools).
+The root `https://claytoncyber.com/mcp` endpoint exposes all 108 tools (both the defensive security utilities above and Clayton Cybersecurity's site search, service catalog, and CFAA-verified delegated engagement tools).
 <!-- AUTO-SYNC:VERTICALS:END -->
 
 ### Instant `curl` Smoke Test (Focused Security Endpoint)
@@ -57,7 +57,7 @@ curl -sS -X POST https://claytoncyber.com/mcp/secops \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 104 Public Tools (v3.20.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 108 Public Tools (v3.21.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -156,6 +156,10 @@ curl -sS -X POST https://claytoncyber.com/mcp/secops \
 | `audit_hashicorp_vault_policy` | HashiCorp Vault / OpenBao HCL/JSON ACL, auth role & vault.hcl auditor: wildcard/control-plane sudo, unconstrained writes, tls_disable, weak TLS, raw_storage_endpoint, excessive TTL, unlimited secret_id, and leaked tokens. Sample on {}. |
 | `audit_opensearch_elasticsearch_security` | OpenSearch & Elasticsearch config/roles auditor: disabled security plugin, HTTP/transport TLS off, verification_mode:none, 0.0.0.0 bind, anonymous auth, wildcard CORS/roles, demo kirk certs, noop audit, and dynamic scripting. Sample on {}. |
 | `audit_api_authz_bola_matrix` | API authorization matrix & OpenAPI route auditor: OWASP API1 BOLA/IDOR missing ownership/tenant checks, API2 unauth mutations, API3 BOPLA mass-assignment fields, API4 uncapped lists, API5 admin BFLA, and client-supplied tenant IDs. Sample on {}. |
+| `audit_wireguard_tailscale_acl_security` | WireGuard wg*.conf & Tailscale policy.hujson/JSON auditor: wildcard AllowedIPs/ACLs, missing PresharedKey, SaveConfig drift, SSH root without check mode, overbroad tagOwners/autoApprovers, public Funnel, and leaked keys (zero echo). Sample on {}. |
+| `audit_prometheus_alertmanager_security` | Prometheus, web.yml, Alertmanager & alert rule auditor: admin-api/lifecycle flags, insecure_skip_verify, weak TLS, unauth 0.0.0.0 bind, inline tokens/Slack webhooks (zero echo), HTTP egress, null receivers, and missing for: hold. Sample on {}. |
+| `audit_redis_memcached_security` | Redis/Valkey redis.conf/users.acl & Memcached auditor: 0.0.0.0 bind, protected-mode off, default nopass/+@all ACL, missing TLS/mTLS, dangerous commands (CONFIG/MODULE/DEBUG), Memcached UDP amplification (-U), SASL, and root user. Sample on {}. |
+| `audit_container_seccomp_apparmor_profile` | OCI/Docker/K8s Seccomp JSON, AppArmor & pod securityContext auditor: defaultAction ALLOW, escape syscalls (ptrace/bpf/mount/unshare/io_uring), 32-bit compat arch, complain/unconfined mode, root wildcards, W^X, and raw sockets. Sample on {}. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
