@@ -10,7 +10,7 @@
 Zero-auth, zero-install **Streamable HTTP** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server hosted by [Clayton Cybersecurity](https://claytoncyber.com/) (Aventura / Greater Miami, FL) giving AI agents, security engineers, and CISOs instant passive security diagnostics, CISA KEV lookups, MCP configuration security linting, 2026 U.S./Florida compliance reference data, and CFAA-verified delegated engagement intake.
 
 - **Live MCP Endpoint:** `https://claytoncyber.com/mcp`
-- **Glama Connector (Grade A · 108/108 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
+- **Glama Connector (Grade A · 112/112 Tools):** [Inspect tools & test online with Glama MCP Inspector](https://glama.ai/mcp/connectors/io.github.claytoncybersecurity/claytoncyber-mcp)
 - **Official MCP Registry:** `io.github.claytoncybersecurity/claytoncyber-mcp`
 - **MCP Server Card:** `https://claytoncyber.com/.well-known/mcp/server-card.json`
 - **AI Agent Connection Guide:** `https://claytoncyber.com/agents.md`
@@ -44,7 +44,7 @@ For security-only workflows without company-site search or delegated-engagement 
 ```
 
 ### Full Catalog Endpoint (Security Utilities + Site Search & Delegated Engagement)
-The root `https://claytoncyber.com/mcp` endpoint exposes all 108 tools (both the defensive security utilities above and Clayton Cybersecurity's site search, service catalog, and CFAA-verified delegated engagement tools).
+The root `https://claytoncyber.com/mcp` endpoint exposes all 112 tools (both the defensive security utilities above and Clayton Cybersecurity's site search, service catalog, and CFAA-verified delegated engagement tools).
 <!-- AUTO-SYNC:VERTICALS:END -->
 
 ### Instant `curl` Smoke Test (Focused Security Endpoint)
@@ -57,7 +57,7 @@ curl -sS -X POST https://claytoncyber.com/mcp/secops \
 ---
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## 108 Public Tools (v3.21.0 · Zero SSRF · Strictly Passive Diagnostics)
+## 112 Public Tools (v3.22.0 · Zero SSRF · Strictly Passive Diagnostics)
 
 ### Passive Security, DNS, Vulnerability & Compliance Utilities
 | Tool | Purpose |
@@ -160,6 +160,10 @@ curl -sS -X POST https://claytoncyber.com/mcp/secops \
 | `audit_prometheus_alertmanager_security` | Prometheus, web.yml, Alertmanager & alert rule auditor: admin-api/lifecycle flags, insecure_skip_verify, weak TLS, unauth 0.0.0.0 bind, inline tokens/Slack webhooks (zero echo), HTTP egress, null receivers, and missing for: hold. Sample on {}. |
 | `audit_redis_memcached_security` | Redis/Valkey redis.conf/users.acl & Memcached auditor: 0.0.0.0 bind, protected-mode off, default nopass/+@all ACL, missing TLS/mTLS, dangerous commands (CONFIG/MODULE/DEBUG), Memcached UDP amplification (-U), SASL, and root user. Sample on {}. |
 | `audit_container_seccomp_apparmor_profile` | OCI/Docker/K8s Seccomp JSON, AppArmor & pod securityContext auditor: defaultAction ALLOW, escape syscalls (ptrace/bpf/mount/unshare/io_uring), 32-bit compat arch, complain/unconfined mode, root wildcards, W^X, and raw sockets. Sample on {}. |
+| `audit_haproxy_traefik_ingress_security` | HAProxy (haproxy.cfg) & Traefik (traefik.yml/IngressRoute) auditor: exposed dashboard (api.insecure), docker exposedByDefault, insecureSkipVerify/verify none, weak TLS 1.0/1.1, forwardedHeaders.insecure XFF spoofing, HTTP smuggling, unauth stats, and rate limits. Sample on {}. |
+| `audit_falco_ebpf_runtime_rules` | Falco (falco_rules.yaml/falco.yaml) & Tetragon TracingPolicy eBPF auditor: disabled critical rules, blanket condition overrides, wildcard exceptions, downgraded priorities, ignored syscall drops, insecure outputs, and unscoped cluster hooks. Sample on {}. |
+| `audit_clickhouse_snowflake_warehouse_security` | ClickHouse (config.xml/users.xml, XXE-safe) & Snowflake SQL/RBAC auditor: public 0.0.0.0 bind, empty/plaintext passwords, ACCOUNTADMIN/PUBLIC grants, 0.0.0.0/0 network policies, inline stage keys, wildcard storage locations, LEGACY_SERVICE/no-MFA, and disabled Time Travel. Sample on {}. |
+| `audit_opa_rego_kyverno_policy` | OPA Rego (*.rego) & Kubernetes Kyverno ClusterPolicy auditor: default allow:=true fail-open, unconditional allow, unverified io.jwt.decode, insecure http.send, validationFailureAction Audit, failurePolicy Ignore, wildcard excludes, privileged mutate, and disabled verifyDigest. Sample on {}. |
 
 ### Public Site Knowledge & Delegated Client Hiring
 | Tool | Purpose |
